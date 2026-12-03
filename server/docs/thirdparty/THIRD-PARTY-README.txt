@@ -26,36 +26,24 @@ The following are distributed under the terms of the Apache License version 2.0
 	Google Code libphonenumber (https://github.com/google/libphonenumber)
 	Google Code Prettify (https://github.com/google/code-prettify)
 	Guava 32.0.1 [incl. CLI] (https://github.com/google/guava)
-	HikariCP 2.5.1
+	HikariCP 7.1.0
 	J2ObjC Annotations 1.3 (https://github.com/google/j2objc/)
 	Jackson Project [incl. CLI] (https://github.com/FasterXML/jackson)
 	Java Native Access (JNA) 4.5.2 (https://github.com/java-native-access/jna)
 	Jetty 9.4.57
 	Joda-Time 2.9.9
 	JSR305 Annotations for Findbugs 3.0.2 (http://findbugs.sourceforge.net/)
-	MyBatis 3.1.1
+	MyBatis 3.5.19
 	Netty 4.1.137
 	Not-Going-To-Be-Commons-SSL 0.3.18
+	OGNL 3.4.4, included within the MyBatis 3.5.19 library
 	Quartz Scheduler 2.3.2
 	SQLite JDBC Driver 3.43.2.1 (https://github.com/xerial/sqlite-jdbc)
 	StAXON 1.3 [incl. CLI] (https://github.com/beckchr/staxon)
 	Swagger Core 2.0.10 [incl. CLI] (https://github.com/swagger-api/swagger-core)
 	Swagger UI 2.2.10 (http://swagger.io/swagger-ui/)
 	webdavclient4j 0.92 (http://sourceforge.net/projects/webdavclient4j/)
-	Zip4j 1.3.3 (http://www.lingala.net/zip4j/)
-
-
---------------------------------------------------------------------------------
-
-
-Modified versions of files from Zip4j are distributed under the terms of the
-Apache License version 2.0 (see APACHE-LICENSE-2.0.txt). The following files
-have changed:
-
-	net/lingala/zip4j/unzip/Unzip.java
-	net/lingala/zip4j/unzip/UnzipEngine.java
-	
-	Changes: Modified to protect against the Zip Slip vulnerability.
+	Zip4j 2.11.6 (http://www.lingala.net/zip4j/)
 
 
 --------------------------------------------------------------------------------
@@ -79,6 +67,10 @@ terms.
 
 	Javassist 3.26.0 [incl. CLI] (source code can be downloaded at:
 	https://github.com/jboss-javassist/javassist/tree/rel_3_26_0_ga)
+
+	Javassist 3.30.2-GA, included within the MyBatis 3.5.19 library (source
+	code can be downloaded at:
+	https://github.com/jboss-javassist/javassist/tree/rel_3_30_2_ga)
 
 	
 --------------------------------------------------------------------------------
@@ -397,37 +389,6 @@ THE SOFTWARE.
 --------------------------------------------------------------------------------
 
 
-The license below pertains to the bootstrap-tokenfield library.
-
-=================== Beginning of License Information ===================
-
-Copyright (c) 2013 by Sliptree
-https://github.com/sliptree/bootstrap-tokenfield
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-=================== End of License Information ===================
-
-
---------------------------------------------------------------------------------
-
-
 The license information below pertains to Flying Saucer version 9.0.1. This
 library is covered by the LGPL version 2.1 (see LGPL-2.1.txt) and its source
 code is available at
@@ -705,8 +666,10 @@ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 --------------------------------------------------------------------------------
 
 
-The license below pertains to OGNL (Object-Graph Navigation Language), which is
-included within the MyBatis 3.1.1 library.
+The notice below pertains to OGNL (Object-Graph Navigation Language), which is
+included within the MyBatis 3.5.19 library. OGNL 3.4.4 is distributed under the
+Apache License version 2.0; this notice is reproduced from the MyBatis NOTICE
+file.
 
 =================== Beginning of License ===================
 

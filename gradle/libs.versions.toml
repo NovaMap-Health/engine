@@ -11,6 +11,7 @@
 
 [versions]
 # Shared by artifacts released together; bump the whole family at once.
+# Renovate updates each ref in one PR (see CONTRIBUTING.md).
 asm = "9.6"
 awssdk = "2.55.12"
 bouncycastle = "1.78.1"
@@ -32,7 +33,6 @@ log4j = "2.26.1"
 miglayout = "4.2"
 mockito = "5.1.1"
 netty = "4.1.137.Final"
-netty-reactive-streams = "2.0.8"
 openhtmltopdf = "1.0.9"
 pdfbox = "2.0.24"
 slf4j = "1.7.30"
@@ -127,7 +127,7 @@ hamcrest = { module = "org.hamcrest:hamcrest", version = "2.2" }
 hapi-structures-v27 = { module = "ca.uhn.hapi:hapi-structures-v27", version.ref = "hapi" }
 hapi-structures-v28 = { module = "ca.uhn.hapi:hapi-structures-v28", version.ref = "hapi" }
 hapi-structures-v281 = { module = "ca.uhn.hapi:hapi-structures-v281", version.ref = "hapi" }
-hikaricp = { module = "com.zaxxer:HikariCP", version = "2.5.1" }
+hikaricp = { module = "com.zaxxer:HikariCP", version = "7.1.0" }
 hk2-aopalliance-repackaged = { module = "org.glassfish.hk2.external:aopalliance-repackaged", version.ref = "hk2" }
 hk2-api = { module = "org.glassfish.hk2:hk2-api", version.ref = "hk2" }
 hk2-javax-inject = { module = "org.glassfish.hk2.external:javax.inject", version.ref = "hk2" }
@@ -216,7 +216,7 @@ mimepull = { module = "org.jvnet.mimepull:mimepull", version = "1.9.7" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 mockito-inline = { module = "org.mockito:mockito-inline", version.ref = "mockito" }
 mssql-jdbc = { module = "com.microsoft.sqlserver:mssql-jdbc", version = "10.2.4.jre11" }
-mybatis = { module = "org.mybatis:mybatis", version = "3.1.1" }
+mybatis = { module = "org.mybatis:mybatis", version = "3.5.19" }
 mysql-connector-j = { module = "com.mysql:mysql-connector-j", version = "8.4.0" }
 netty-buffer = { module = "io.netty:netty-buffer", version.ref = "netty" }
 netty-codec = { module = "io.netty:netty-codec", version.ref = "netty" }
@@ -224,8 +224,6 @@ netty-codec-http = { module = "io.netty:netty-codec-http", version.ref = "netty"
 netty-codec-http2 = { module = "io.netty:netty-codec-http2", version.ref = "netty" }
 netty-common = { module = "io.netty:netty-common", version.ref = "netty" }
 netty-handler = { module = "io.netty:netty-handler", version.ref = "netty" }
-netty-reactive-streams = { module = "com.typesafe.netty:netty-reactive-streams", version.ref = "netty-reactive-streams" }
-netty-reactive-streams-http = { module = "com.typesafe.netty:netty-reactive-streams-http", version.ref = "netty-reactive-streams" }
 netty-resolver = { module = "io.netty:netty-resolver", version.ref = "netty" }
 netty-transport = { module = "io.netty:netty-transport", version.ref = "netty" }
 netty-transport-native-epoll = { module = "io.netty:netty-transport-native-epoll", version.ref = "netty" }
@@ -268,6 +266,7 @@ velocity-tools-generic = { module = "org.apache.velocity.tools:velocity-tools-ge
 xmpbox = { module = "org.apache.pdfbox:xmpbox", version.ref = "pdfbox" }
 xpp3 = { module = "xpp3:xpp3", version = "1.1.4c" }
 xstream = { module = "com.thoughtworks.xstream:xstream", version = "1.4.20" }
+zip4j = { module = "net.lingala.zip4j:zip4j", version = "2.11.6" }
 
 [bundles]
 client-main = [
@@ -338,6 +337,7 @@ client-main = [
     "velocity-tools-generic",
     "xpp3",
     "xstream",
+    "zip4j",
 ]
 command-main = [
     "bcpkix-jdk18on",
@@ -625,8 +625,6 @@ server-main = [
     "netty-codec-http2",
     "netty-common",
     "netty-handler",
-    "netty-reactive-streams",
-    "netty-reactive-streams-http",
     "netty-resolver",
     "netty-transport",
     "netty-transport-native-unix-common",
@@ -657,6 +655,7 @@ server-main = [
     "velocity-tools-generic",
     "xpp3",
     "xstream",
+    "zip4j",
 ]
 server-test = [
     "byte-buddy",

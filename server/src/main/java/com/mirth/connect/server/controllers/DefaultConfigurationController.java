@@ -728,7 +728,6 @@ public class DefaultConfigurationController extends ConfigurationController {
             String name = StringUtils.trimToEmpty(driverElement.getAttribute("name"));
             String className = StringUtils.trimToEmpty(driverElement.getAttribute("class"));
             String template = StringUtils.trimToEmpty(driverElement.getAttribute("template"));
-            String selectLimit = StringUtils.trimToEmpty(driverElement.getAttribute("selectLimit"));
             String alternativeClasses = StringUtils.trimToEmpty(driverElement.getAttribute("alternativeClasses"));
 
             if (StringUtils.isNoneBlank(name, className, template)) {
@@ -737,7 +736,7 @@ public class DefaultConfigurationController extends ConfigurationController {
                     alternativeClassNames.addAll(new ArrayList<String>(Arrays.asList(StringUtils.split(alternativeClasses, ','))));
                 }
 
-                DriverInfo driver = new DriverInfo(name, className, template, selectLimit, alternativeClassNames);
+                DriverInfo driver = new DriverInfo(name, className, template, alternativeClassNames);
                 logger.debug("Found database driver: " + driver);
                 drivers.add(driver);
             } else {
@@ -927,6 +926,24 @@ public class DefaultConfigurationController extends ConfigurationController {
 
     @Override
     public synchronized void setConfigurationProperties(Map<String, ConfigurationProperty> map, boolean persist) throws ControllerException {
+        if (map == null) {
+            throw new ControllerException("The configuration map cannot be null.");
+        }
+
+        /*
+         * The map may have been deserialized from a request body, which doesn't enforce its generic
+         * types. Check the raw entries so a bad map is rejected before it is persisted.
+         */
+        for (Entry<?, ?> entry : ((Map<?, ?>) map).entrySet()) {
+            if (!(entry.getKey() instanceof String)) {
+                throw new ControllerException("Configuration map keys must be strings, but found " + typeName(entry.getKey()) + ".");
+            }
+
+            if (!(entry.getValue() instanceof ConfigurationProperty)) {
+                throw new ControllerException("The configuration map entry \"" + entry.getKey() + "\" must be a ConfigurationProperty, but found " + typeName(entry.getValue()) + ".");
+            }
+        }
+
         if (persist) {
             saveConfigurationProperties(map);
         }
@@ -941,6 +958,22 @@ public class DefaultConfigurationController extends ConfigurationController {
 
         configurationMap = Collections.unmodifiableMap(valueMap);
         this.commentMap = Collections.unmodifiableMap(commentMap);
+    }
+
+    private static String typeName(Object object) {
+        return object == null ? "null" : object.getClass().getName();
+    }
+
+    @Override
+    public synchronized boolean setConfigurationProperty(String key, ConfigurationProperty property, String expectedVersion) throws ControllerException {
+        Map<String, ConfigurationProperty> properties = getConfigurationProperties();
+        if (expectedVersion != null && !expectedVersion.equalsIgnoreCase(ConfigurationProperty.versionOf(properties.get(key)))) {
+            return false;
+        }
+
+        properties.put(key, property);
+        setConfigurationProperties(properties, true);
+        return true;
     }
 
     @Override
@@ -1641,6 +1674,8 @@ public class DefaultConfigurationController extends ConfigurationController {
         String username = properties.getProperty("username");
         String password = properties.getProperty("password");
         String to = properties.getProperty("toAddress");
+        String cc = properties.getProperty("ccAddress");
+        String bcc = properties.getProperty("bccAddress");
         String from = properties.getProperty("fromAddress");
 
         int port = -1;
@@ -1665,8 +1700,10 @@ public class DefaultConfigurationController extends ConfigurationController {
         if ("SSL".equalsIgnoreCase(encryption)) {
             email.setSSLOnConnect(true);
             email.setSslSmtpPort(portString);
+            email.setSSLCheckServerIdentity(true);
         } else if ("TLS".equalsIgnoreCase(encryption)) {
             email.setStartTLSEnabled(true);
+            email.setSSLCheckServerIdentity(true);
         }
 
         if (authentication) {
@@ -1693,6 +1730,14 @@ public class DefaultConfigurationController extends ConfigurationController {
         try {
             for (String toAddress : StringUtils.split(to, ",")) {
                 email.addTo(toAddress);
+            }
+
+            for (String ccAddress : StringUtils.split(cc, ",")) {
+                email.addCc(ccAddress);
+            }
+
+            for (String bccAddress : StringUtils.split(bcc, ",")) {
+                email.addBcc(bccAddress);
             }
 
             email.setFrom(from);

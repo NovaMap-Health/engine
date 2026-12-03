@@ -241,6 +241,8 @@ public class SwaggerExamplesServlet extends HttpServlet {
 			requestedObject = getChannelSummaryListExample();
 		} else if (exampleRequested.equals("configuration_map")) {
             requestedObject = getConfigurationMapExample();
+        } else if (exampleRequested.equals("configuration_property")) {
+            requestedObject = getConfigurationPropertyExample();
         } else if (exampleRequested.equals("connection_test_response")) {
             requestedObject = getConnectionTestResponseExample();
         } else if (exampleRequested.equals("dashboard_channel_info")) {
@@ -728,6 +730,10 @@ public class SwaggerExamplesServlet extends HttpServlet {
 	    return configurationMap;
 	}
 	
+	private ConfigurationProperty getConfigurationPropertyExample() {
+	    return new ConfigurationProperty("exampleValue", "Example comment");
+	}
+	
     private Map<String, List<Integer>> getConnectorMapExample(boolean includeNull) {
 	    Map<String, List<Integer>> connectorMap = new HashMap<>();
 	    List<Integer> connectorList = new ArrayList<>();
@@ -936,7 +942,7 @@ public class SwaggerExamplesServlet extends HttpServlet {
 	}
 	
 	private DriverInfo getDriverInfoExample() {
-	    DriverInfo driverInfo = new DriverInfo("PostgreSQL", "org.postgresql.Driver", "jdbc:postgresql://host:port/dbname", "SELECT * FROM ? LIMIT 1", new ArrayList<>());
+	    DriverInfo driverInfo = new DriverInfo("PostgreSQL", "org.postgresql.Driver", "jdbc:postgresql://host:port/dbname", new ArrayList<>());
 	    return driverInfo;
 	}
 	

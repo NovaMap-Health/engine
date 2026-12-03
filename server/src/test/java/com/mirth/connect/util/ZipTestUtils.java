@@ -1,17 +1,13 @@
-/*
- * Copyright (c) Mirth Corporation. All rights reserved.
- * 
- * http://www.mirthcorp.com
- * 
- * The software in this package is published under the terms of the MPL license a copy of which has
- * been included with this distribution in the LICENSE.txt file.
- */
+// SPDX-License-Identifier: MPL-2.0
+// SPDX-FileCopyrightText: Mirth Corporation
+// SPDX-FileCopyrightText: 2026 Tony Germano
 
 package com.mirth.connect.util;
 
 import java.io.BufferedOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -19,23 +15,18 @@ import com.google.common.base.Strings;
 
 public class ZipTestUtils {
 
-    public static File createTempZipFile(String fileName) throws Exception {
-        File tempFile = File.createTempFile("temp_zip", ".zip"); //write to system defined temp
-        FileOutputStream fos = new FileOutputStream(tempFile);
-        BufferedOutputStream bos = new BufferedOutputStream(fos);
-        ZipOutputStream zos = new ZipOutputStream(bos);
+    /** Creates a zip with one entry (or none, if fileName is empty) in the given directory. */
+    public static File createTempZipFile(File directory, String fileName) throws Exception {
+        Path tempFile = Files.createTempFile(directory.toPath(), "temp_zip", ".zip");
 
-        if (!Strings.isNullOrEmpty(fileName)) {
-            try {
-                ZipEntry entry = new ZipEntry(fileName);
-                zos.putNextEntry(entry);
+        try (ZipOutputStream zos = new ZipOutputStream(new BufferedOutputStream(Files.newOutputStream(tempFile)))) {
+            if (!Strings.isNullOrEmpty(fileName)) {
+                zos.putNextEntry(new ZipEntry(fileName));
                 zos.write("file contents".getBytes());
                 zos.closeEntry();
-            } finally {
-                zos.close();
             }
         }
 
-        return tempFile;
+        return tempFile.toFile();
     }
 }
